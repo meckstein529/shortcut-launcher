@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Add Toy</title>
+  <style>body{font:16px system-ui,sans-serif;display:grid;place-content:center;min-height:90vh;text-align:center;margin:1rem}a{padding:.8rem 1.2rem;border-radius:.6rem;background:#315d42;color:#fff;text-decoration:none;font-weight:600}p{max-width:24rem}</style>
+</head>
+<body>
+  <a id="launch" href="shortcuts://run-shortcut?name=Add%20Toy">Open Add Toy</a>
+  <p>Install the Add Toy shortcut on your iPhone first. Tap above if it doesn't open automatically.</p>
+  <script>
+    const pageId = window.location.hash.slice(1);
+    const callback = /^[0-9a-f]{32}$/i.test(pageId)
+      ? "notion://www.notion.so/" + pageId : null;
+    const launch = callback
+      ? "shortcuts://x-callback-url/run-shortcut?name=Add%20Toy&x-success="
+        + encodeURIComponent(callback) + "&x-cancel=" + encodeURIComponent(callback)
+      : "shortcuts://run-shortcut?name=Add%20Toy";
+    document.getElementById("launch").href = launch;
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") window.close();
+    });
+    window.location.href = launch;
+  </script>
+</body>
+</html>
